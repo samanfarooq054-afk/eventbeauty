@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Beauty Event 2026 — Baku</title>
+
+  <!-- Bootstrap 5 & FontAwesome Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      background-color: #050207;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ================= 1. GLASSMORPHISM NAVBAR ================= */
+    .custom-navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1250px;
+      padding: 12px 30px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      animation: fadeInDown 1s ease-out forwards;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-logo:hover { transform: scale(1.03); }
+
+    .crown-icon {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #ff2a8d, #ff7e40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(255, 42, 141, 0.5));
+    }
+
+    .brand-text {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    .brand-text span {
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .nav-link {
+      color: #d8cbd8 !important;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin: 0 10px;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      box-shadow: 0 0 10px #ff2a8d;
+    }
+
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    .nav-link.active, .nav-link:hover {
+      color: #ffffff !important;
+      text-shadow: 0 0 10px rgba(255, 42, 141, 0.4);
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(255, 42, 141, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ================= 2. HERO SECTION ================= */
+    .hero-wrapper {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      padding-bottom: 40px;
+    }
+
+    /* UPDATED HIGH-FASHION BEAUTY MODEL IMAGE HERE */
+    .hero-bg-image {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 58%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?q=80&w=1200') no-repeat center center / cover;
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+      z-index: 1;
+      animation: zoomInBg 10s ease-out infinite alternate;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1.2s ease-out forwards;
+    }
+
+    .hero-tag {
+      color: #bfaebf;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .hero-title .white-text { color: #ffffff; display: block; }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-description {
+      font-size: 1.25rem;
+      color: #e3dae3;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 35px;
+      max-width: 520px;
+    }
+
+    .hero-info-footer {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 35px;
+    }
+
+    .hero-info-footer i { color: #ff9d42; margin-right: 8px; }
+
+    .btn-gradient-primary {
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 14px 32px;
+      border-radius: 30px;
+      border: none;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255, 42, 141, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-gradient-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(255, 42, 141, 0.7);
+      color: #ffffff;
+    }
+
+    /* ================= 3. COUNTDOWN BANNER ================= */
+    .countdown-section {
+      background: linear-gradient(90deg, #8b7111, #d91c7a, #e323e6);
+      padding: 22px 0;
+      box-shadow: 0 0 30px rgba(217, 28, 122, 0.4);
+      position: relative;
+      z-index: 5;
+    }
+
+    .countdown-timer-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .timer-unit { display: flex; flex-direction: column; align-items: center; }
+
+    .timer-number {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .timer-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 3px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .timer-colon {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: -15px;
+    }
+
+    /* ================= 4. BEAUTY WITH PURPOSE SECTION ================= */
+    .beauty-purpose-section {
+      padding: 90px 0 60px 0;
+      background: #050207;
+      text-align: center;
+    }
+
+    .bwp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: #ff6879;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .bwp-desc {
+      color: #cfc2d4;
+      font-size: 1.15rem;
+      max-width: 820px;
+      margin: 0 auto 50px auto;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .bwp-stats-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 25px 30px;
+      margin-bottom: 40px;
+    }
+
+    .bwp-stat-card { display: flex; align-items: center; gap: 15px; }
+
+    .bwp-stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2a8d, #c41c96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .bwp-stat-icon.purple { background: linear-gradient(135deg, #a020f0, #6710a3); }
+    .bwp-stat-icon.pink { background: linear-gradient(135deg, #ff2a8d, #b81661); }
+    .bwp-stat-icon.light-purple { background: linear-gradient(135deg, #b832f5, #791ab5); }
+
+    .bwp-stat-info { text-align: left; }
+
+    .bwp-stat-number {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .bwp-stat-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #b5a4b8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Infinite Marquee Flags */
+    .flags-marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 45px;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    }
+
+    .flags-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: flagsScroll 25s linear infinite;
+    }
+
+    .flags-track:hover { animation-play-state: paused; }
+
+    .flag-card {
+      width: 80px;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .flag-card:hover { transform: scale(1.1); border-color: #ff2a8d; }
+
+    .flag-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes flagsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .bwp-feature-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 40px 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .bwp-feature-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 42, 141, 0.04);
+      border-color: rgba(255, 126, 64, 0.4);
+      box-shadow: 0 10px 30px rgba(255, 42, 141, 0.15);
+    }
+
+    .bwp-feature-icon {
+      font-size: 2.2rem;
+      color: #ff7e40;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .bwp-feature-card:hover .bwp-feature-icon {
+      transform: scale(1.15);
+      color: #ff2a8d;
+    }
+
+    .bwp-feature-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================= 5. ABOUT SECTION ================= */
+    .about-section { padding: 90px 0; background-color: #050207; }
+
+    .about-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ff2a8d;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .about-tag-line { width: 30px; height: 2px; background: #ff2a8d; }
+
+    .about-tag span { color: #ffffff; }
+
+    .about-text-p {
+      color: #cfc2d4;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      font-weight: 400;
+      margin-bottom: 25px;
+      max-width: 530px;
+    }
+
+    .about-img-container {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      transition: all 0.5s ease;
+    }
+
+    .about-img-container:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(255, 42, 141, 0.5);
+      box-shadow: 0 15px 50px rgba(255, 42, 141, 0.3);
+    }
+
+    .about-img-container img { width: 100%; height: auto; display: block; }
+
+    /* ================= 6. MEET OUR GLOBAL EXPERTS CAROUSEL ================= */
+    .experts-section {
+      padding: 90px 0;
+      background: #050207;
+      text-align: center;
+      position: relative;
+    }
+
+    .sub-heading-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #ff7e40;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sub-heading-badge::before,
+    .sub-heading-badge::after {
+      content: '✦';
+      font-size: 0.6rem;
+      color: #ff2a8d;
+    }
+
+    .experts-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff2a8d 10%, #ff7e40 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .experts-subtitle {
+      color: #d2c5d6;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto 40px auto;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .experts-carousel-container {
+      max-width: 750px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .expert-banner-card {
+      background: rgba(22, 14, 28, 0.95);
+      border: 1px solid rgba(255, 126, 64, 0.3);
+      border-radius: 28px;
+      padding: 40px 50px;
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      transition: all 0.4s ease;
+    }
+
+    .expert-oval-frame {
+      width: 150px;
+      height: 200px;
+      border-radius: 50% / 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      border: 3px solid rgba(255, 126, 64, 0.6);
+      box-shadow: 0 0 20px rgba(255, 42, 141, 0.3);
+      background: #110915;
+    }
+
+    .expert-oval-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    .expert-details { flex-grow: 1; }
+
+    .expert-diamonds {
+      color: #ff7e40;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .expert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .expert-role {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ff7e40;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .country-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .country-flag {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .carousel-control-prev, .carousel-control-next {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.9;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-control-prev { left: -60px; }
+    .carousel-control-next { right: -60px; }
+
+    .carousel-control-prev:hover, .carousel-control-next:hover {
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      border-color: transparent;
+      opacity: 1;
+      box-shadow: 0 0 15px rgba(255, 42, 141, 0.5);
+    }
+
+    .carousel-indicators { bottom: -45px; }
+
+    .carousel-indicators [data-bs-target] {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.3);
+      border: none;
+      margin: 0 5px;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-indicators .active {
+      background-color: #ff2a8d;
+      width: 28px;
+      border-radius: 10px;
+    }
+
+    /* ================= 7. WOMEN AND YOUTH EMPOWERMENT PROGRAM ================= */
+    .empowerment-section {
+      padding: 50px 0;
+      background-color: #050207;
+    }
+
+    .empower-tagline-box { margin-bottom: 15px; }
+
+    .empower-tag-text {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #e5d8ea;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .pink-line {
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .pink-line::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff7e40;
+    }
+
+    .empower-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff2a8d 0%, #ff527b 40%, #ff7e40 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 500px;
+    }
+
+    .empower-desc {
+      color: #d1c4d4;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      font-weight: 400;
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .empower-img-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 42, 141, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.4s ease;
+      max-height: 280px;
+    }
+
+    .empower-img-card:hover { transform: translateY(-4px); }
+
+    .empower-img-card img { width: 100%; height: 500px; display: block; object-fit: cover; }
+
+    /* ================= 8. SUSTAINABLE DEVELOPMENT GOALS ================= */
+    .sdg-section {
+      padding: 40px 0 60px 0;
+      background: #050207;
+    }
+
+    .sdg-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 35px 45px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .sdg-wheel-img {
+      width: 130px;
+      height: 130px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .sdg-text-box h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: #ff6840;
+      line-height: 1.1;
+      letter-spacing: 1px;
+      margin-bottom: 0;
+      text-transform: uppercase;
+    }
+
+    .sdg-text-box h3 span {
+      display: block;
+      color: #ff2a8d;
+    }
+
+    .sdg-description {
+      color: #d6cbd8;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .sdg-description .hl-orange { color: #ff7e40; font-weight: 600; }
+    .sdg-description .hl-pink { color: #ff2a8d; font-weight: 600; }
+    .sdg-description .hl-purple { color: #b832f5; font-weight: 600; }
+
+    /* ================= 9. OUR SPONSORS & PARTNERS (INFINITE MARQUEE) ================= */
+    .sponsors-section {
+      padding: 60px 0 80px 0;
+      background: #050207;
+      text-align: center;
+    }
+
+    .sponsors-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sponsors-title-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff2a8d, #ff7e40);
+      margin: 0 auto 50px auto;
+      border-radius: 2px;
+    }
+
+    .sponsors-marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    }
+
+    .sponsors-track {
+      display: flex;
+      gap: 70px;
+      width: max-content;
+      animation: sponsorsScroll 28s linear infinite;
+      align-items: center;
+    }
+
+    .sponsors-track:hover { animation-play-state: paused; }
+
+    .sponsor-item {
+      text-align: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .sponsor-item:hover { transform: scale(1.08); }
+
+    .sponsor-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 2px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .sponsor-type-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #8c7d91;
+      letter-spacing: 3px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    @keyframes sponsorsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= 10. FOOTER SECTION ================= */
+    .custom-footer {
+      background: #030104;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 70px 0 30px 0;
+    }
+
+    .footer-desc {
+      color: #a395a8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-top: 20px;
+      max-width: 320px;
+    }
+
+    .footer-heading {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ff6840;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .footer-contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      color: #d1c5d6;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-contact-list li i {
+      color: #ff2a8d;
+      font-size: 1.1rem;
+      margin-top: 3px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: linear-gradient(135deg, #ff2a8d, #ff7e40);
+      border-color: transparent;
+      color: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 5px 15px rgba(255, 42, 141, 0.4);
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 60px;
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .copyright-text {
+      color: #796b7f;
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .legal-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .legal-links a {
+      color: #a395a8;
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .legal-links a:hover { color: #ff2a8d; }
+
+    /* Floating Assistant Button */
+    .floating-widget {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2a8d, #ff7e40);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 42, 141, 0.6);
+      cursor: pointer;
+      z-index: 100;
+      color: #ffffff;
+      font-size: 1.3rem;
+      animation: pulseGlow 2s infinite;
+    }
+
+    /* KEYFRAMES */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translate(-50%, -30px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(255, 42, 141, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 42, 141, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 42, 141, 0); }
+    }
+
+    @keyframes zoomInBg {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    @media (max-width: 991px) {
+      .hero-title { font-size: 3.5rem; }
+      .bwp-title { font-size: 2.8rem; }
+      .empower-title { font-size: 2rem; }
+      .sdg-card { flex-direction: column; text-align: center; }
+      .expert-banner-card { flex-direction: column; text-align: center; padding: 30px; }
+      .carousel-control-prev { left: -10px; }
+      .carousel-control-next { right: -10px; }
+      .footer-bottom-bar { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. GLASSMORPHISM NAVBAR -->
+  <nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container-fluid p-0">
+      <a class="brand-logo" href="#">
+        <i class="fa-solid fa-crown crown-icon"></i>
+        <div class="brand-text">
+          GLOBAL
+          <span>BEAUTY EVENT</span>
+        </div>
+      </a>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">EVENT</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">COURSES</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">SCHOLARSHIPS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">SPONSORS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">CONTACT</a></li>
+        </ul>
+        <button class="lang-btn"><i class="fa-solid fa-globe"></i> EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <section class="hero-wrapper">
+    <div class="hero-bg-image"></div>
+
+    <div class="container hero-content">
+      <div class="row">
+        <div class="col-lg-7">
+          <span class="hero-tag">INTERNATIONAL BEAUTY COMPETITION AND MASTERCLASS</span>
+          
+          <h1 class="hero-title">
+            <span class="white-text">GLOBAL</span>
+            <span class="gradient-text">BEAUTY</span>
+            <span class="white-text">EVENT</span>
+          </h1>
+
+          <p class="hero-description">
+            Celebrating Beauty, Creativity & Global Talent in the Heart of Baku
+          </p>
+
+          <div class="hero-info-footer">
+            <div><i class="fa-regular fa-calendar"></i> 11–13 Sep 2026</div>
+            <div><i class="fa-solid fa-location-dot"></i> Baku, Azerbaijan</div>
+          </div>
+
+          <div class="hero-btn-group">
+            <a href="#" class="btn-gradient-primary">REGISTER NOW</a>
+            <a href="#" class="btn-gradient-primary">BECOME A SPONSOR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COUNTDOWN BANNER SECTION -->
+  <section class="countdown-section">
+    <div class="container">
+      <div class="countdown-timer-box">
+        <div class="timer-unit">
+          <span class="timer-number" id="days">39</span>
+          <span class="timer-label">DAY</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-number" id="hours">23</span>
+          <span class="timer-label">HOUR</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-number" id="minutes">46</span>
+          <span class="timer-label">MINUTE</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-number" id="seconds">09</span>
+          <span class="timer-label">SECOND</span>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- 6. MEET OUR GLOBAL EXPERTS CAROUSEL -->
+  <section class="experts-section">
+    <div class="container">
+      <div class="sub-heading-badge">MEET OUR</div>
+      <h2 class="experts-main-title">GLOBAL EXPERTS</h2>
+
+      <p class="experts-subtitle">
+        Learn from internationally recognized beauty educators, celebrity artists and industry leaders from around the world.
+      </p>
+
+      <div class="experts-carousel-container">
+        <div id="expertsCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+          
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#expertsCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+            <button type="button" data-bs-target="#expertsCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#expertsCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#expertsCarousel" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#expertsCarousel" data-bs-slide-to="4"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="expert-banner-card">
+                <div class="expert-oval-frame">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600" alt="Dr. Imtiaz Rasool">
+                </div>
+                <div class="expert-details">
+                  <div class="expert-diamonds">◆ MEET OUR ◆</div>
+                  <h3 class="expert-name">DR. IMTIAZ RASOOL</h3>
+                  <div class="expert-role">KEYNOTE SPEAKER & DERMATOLOGIST</div>
+                  <div class="country-pill">
+                    <img src="https://flagcdn.com/w40/gb.png" class="country-flag" alt="UK Flag">
+                    UNITED KINGDOM
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="expert-banner-card">
+                <div class="expert-oval-frame">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600" alt="Billal Mukhtar">
+                </div>
+                <div class="expert-details">
+                  <div class="expert-diamonds">◆ MEET OUR ◆</div>
+                  <h3 class="expert-name">BILLAL MUKHTAR</h3>
+                  <div class="expert-role">INTERNATIONAL FASHION STYLIST</div>
+                  <div class="country-pill">
+                    <img src="https://flagcdn.com/w40/pk.png" class="country-flag" alt="Pakistan Flag">
+                    PAKISTAN
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="expert-banner-card">
+                <div class="expert-oval-frame">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600" alt="Elena Rostova">
+                </div>
+                <div class="expert-details">
+                  <div class="expert-diamonds">◆ MEET OUR ◆</div>
+                  <h3 class="expert-name">ELENA ROSTOVA</h3>
+                  <div class="expert-role">CELEBRITY MAKEUP ARTIST</div>
+                  <div class="country-pill">
+                    <img src="https://flagcdn.com/w40/az.png" class="country-flag" alt="Azerbaijan Flag">
+                    AZERBAIJAN
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="expert-banner-card">
+                <div class="expert-oval-frame">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600" alt="Marco Rossi">
+                </div>
+                <div class="expert-details">
+                  <div class="expert-diamonds">◆ MEET OUR ◆</div>
+                  <h3 class="expert-name">MARCO ROSSI</h3>
+                  <div class="expert-role">HAIR ARTISTRY MASTER</div>
+                  <div class="country-pill">
+                    <img src="https://flagcdn.com/w40/it.png" class="country-flag" alt="Italy Flag">
+                    ITALY
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="expert-banner-card">
+                <div class="expert-oval-frame">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600" alt="Sophia Chen">
+                </div>
+                <div class="expert-details">
+                  <div class="expert-diamonds">◆ MEET OUR ◆</div>
+                  <h3 class="expert-name">SOPHIA CHEN</h3>
+                  <div class="expert-role">AESTHETIC CLINIC DIRECTOR</div>
+                  <div class="country-pill">
+                    <img src="https://flagcdn.com/w40/ae.png" class="country-flag" alt="UAE Flag">
+                    UAE
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#expertsCarousel" data-bs-slide="prev">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#expertsCarousel" data-bs-slide="next">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 4. BEAUTY WITH PURPOSE SECTION -->
+  <section class="beauty-purpose-section">
+    <div class="container">
+      <h2 class="bwp-title">Beauty With Purpose</h2>
+      <p class="bwp-desc">
+        Global Beauty Event is more than an international competition. <span style="color: #ff2a8d; font-weight: 600;">It is a global movement that equips women and young professionals with the skills, confidence, and opportunities to become industry leaders.</span>
+      </p>
+
+      <!-- Stats Box Bar -->
+      <div class="bwp-stats-box">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-3 col-6">
+            <div class="bwp-stat-card">
+              <div class="bwp-stat-icon pink"><i class="fa-regular fa-id-card"></i></div>
+              <div class="bwp-stat-info">
+                <div class="bwp-stat-number">200+</div>
+                <div class="bwp-stat-label">DELEGATES</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="bwp-stat-card">
+              <div class="bwp-stat-icon purple"><i class="fa-solid fa-globe"></i></div>
+              <div class="bwp-stat-info">
+                <div class="bwp-stat-number">20+</div>
+                <div class="bwp-stat-label">COUNTRIES</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="bwp-stat-card">
+              <div class="bwp-stat-icon pink"><i class="fa-solid fa-gavel"></i></div>
+              <div class="bwp-stat-info">
+                <div class="bwp-stat-number">5+</div>
+                <div class="bwp-stat-label">INTERNATIONAL JUDGES</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="bwp-stat-card">
+              <div class="bwp-stat-icon light-purple"><i class="fa-solid fa-broadcast-tower"></i></div>
+              <div class="bwp-stat-info">
+                <div class="bwp-stat-number">GLOBAL</div>
+                <div class="bwp-stat-label">MEDIA COVERAGE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee Flags Banner -->
+      <div class="flags-marquee-wrapper">
+        <div class="flags-track">
+          <div class="flag-card"><img src="https://flagcdn.com/w160/nl.png" alt="Netherlands"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/be.png" alt="Belgium"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/ch.png" alt="Switzerland"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/at.png" alt="Austria"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/se.png" alt="Sweden"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/no.png" alt="Norway"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/dk.png" alt="Denmark"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/fi.png" alt="Finland"></div>
+
+          <!-- Duplicate Set for Smooth Loop -->
+          <div class="flag-card"><img src="https://flagcdn.com/w160/nl.png" alt="Netherlands"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/be.png" alt="Belgium"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/ch.png" alt="Switzerland"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/at.png" alt="Austria"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/se.png" alt="Sweden"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/no.png" alt="Norway"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/dk.png" alt="Denmark"></div>
+          <div class="flag-card"><img src="https://flagcdn.com/w160/fi.png" alt="Finland"></div>
+        </div>
+      </div>
+
+      <!-- 4 Feature Cards -->
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="bwp-feature-card">
+            <i class="fa-solid fa-graduation-cap bwp-feature-icon"></i>
+            <div class="bwp-feature-title">Education</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="bwp-feature-card">
+            <i class="fa-solid fa-crown bwp-feature-icon"></i>
+            <div class="bwp-feature-title">Leadership</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="bwp-feature-card">
+            <i class="fa-solid fa-briefcase bwp-feature-icon"></i>
+            <div class="bwp-feature-title">Entrepreneurship</div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="bwp-feature-card">
+            <i class="fa-solid fa-people-group bwp-feature-icon"></i>
+            <div class="bwp-feature-title">Global Community</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT SECTION -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="about-tag">
+            <div class="about-tag-line"></div>
+            ABOUT <span>GLOBAL BEAUTY EVENT</span>
+          </div>
+
+          <p class="about-text-p">
+            The Global Beauty Event (GBE 26) is an international platform that brings together beauty professionals, educators, renowned artists, beauty brands, academies, and industry leaders from around the world.
+          </p>
+
+          <p class="about-text-p">
+            Hosted in the vibrant city of Baku, Azerbaijan, GBE 26 is designed to position Azerbaijan as a global destination for beauty, professional education, innovation, and cultural exchange.
+          </p>
+
+          <a href="#" class="btn-gradient-primary mt-3">
+            LEARN MORE ABOUT GBE 26 <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="about-img-container">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000" alt="Global Beauty Event Stage Baku">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- 7. WOMEN AND YOUTH EMPOWERMENT PROGRAM SECTION -->
+  <section class="empowerment-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="empower-tagline-box">
+            <span class="empower-tag-text">WOMEN AND YOUTH EMPOWERMENT PROGRAM</span>
+            <div class="pink-line"></div>
+          </div>
+
+          <h2 class="empower-title">
+            Empowering Women<br>
+            Inspiring Youth<br>
+            Creating Global<br>
+            Beauty Leaders.
+          </h2>
+
+          <p class="empower-desc">
+            At Global Beauty Event, we empower women and young professionals through international education, world-class competitions, leadership development, and global networking.
+          </p>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="empower-img-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800" alt="Empowering Women & Youth">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SUSTAINABLE DEVELOPMENT GOALS (SDG) -->
+  <section class="sdg-section">
+    <div class="container">
+      <div class="sdg-card">
+        <!-- SVG UN SDG Wheel Graphic -->
+        <svg class="sdg-wheel-img" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#222" stroke-width="2"/>
+          <g transform="translate(50,50)">
+            <path d="M0 0 L 0 -40 A 40 40 0 0 1 15.3 -36.9 Z" fill="#e5243b"/>
+            <path d="M0 0 L 15.3 -36.9 A 40 40 0 0 1 28.2 -28.2 Z" fill="#dda63a"/>
+            <path d="M0 0 L 28.2 -28.2 A 40 40 0 0 1 36.9 -15.3 Z" fill="#4c9f38"/>
+            <path d="M0 0 L 36.9 -15.3 A 40 40 0 0 1 40 0 Z" fill="#c5192d"/>
+            <path d="M0 0 L 40 0 A 40 40 0 0 1 36.9 15.3 Z" fill="#ff3a21"/>
+            <path d="M0 0 L 36.9 15.3 A 40 40 0 0 1 28.2 28.2 Z" fill="#26bde2"/>
+            <path d="M0 0 L 28.2 28.2 A 40 40 0 0 1 15.3 36.9 Z" fill="#fcc30b"/>
+            <path d="M0 0 L 15.3 36.9 A 40 40 0 0 1 0 40 Z" fill="#a21942"/>
+            <path d="M0 0 L 0 40 A 40 40 0 0 1 -15.3 36.9 Z" fill="#fd6925"/>
+            <path d="M0 0 L -15.3 36.9 A 40 40 0 0 1 -28.2 28.2 Z" fill="#dd1367"/>
+            <path d="M0 0 L -28.2 28.2 A 40 40 0 0 1 -36.9 15.3 Z" fill="#fd9d24"/>
+            <path d="M0 0 L -36.9 15.3 A 40 40 0 0 1 -40 0 Z" fill="#bf8b2e"/>
+            <path d="M0 0 L -40 0 A 40 40 0 0 1 -36.9 -15.3 Z" fill="#3f7e44"/>
+            <path d="M0 0 L -36.9 -15.3 A 40 40 0 0 1 -28.2 -28.2 Z" fill="#0a97d9"/>
+            <path d="M0 0 L -28.2 -28.2 A 40 40 0 0 1 -15.3 -36.9 Z" fill="#56c02b"/>
+            <path d="M0 0 L -15.3 -36.9 A 40 40 0 0 1 0 -40 Z" fill="#00689d"/>
+          </g>
+          <circle cx="50" cy="50" r="18" fill="#050207"/>
+        </svg>
+
+        <div class="sdg-text-box">
+          <h3>SUSTAINABLE <span>DEVELOPMENT GOALS</span></h3>
+        </div>
+
+        <div>
+          <p class="sdg-description">
+            Global Beauty Event is committed to advancing the United Nations Sustainable Development Goals by promoting <span class="hl-orange">quality education</span>, <span class="hl-pink">gender equality</span>, <span class="hl-purple">youth leadership</span>, <span class="hl-orange">entrepreneurship</span>, and international partnerships through the <span class="hl-pink">global beauty industry</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. OUR SPONSORS & PARTNERS (INFINITE MARQUEE BANNER) -->
+  <section class="sponsors-section">
+    <div class="container-fluid p-0">
+      <h2 class="sponsors-title">OUR SPONSORS & PARTNERS</h2>
+      <div class="sponsors-title-line"></div>
+
+      <div class="sponsors-marquee-wrapper">
+        <div class="sponsors-track">
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">LAIRIO MEDIA</div>
+            <div class="sponsor-type-tag">DIGITAL PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">HIFI HOLIDAY</div>
+            <div class="sponsor-type-tag">TRAVEL PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">O'REAL</div>
+            <div class="sponsor-type-tag">SKINCARE PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">LIMON</div>
+            <div class="sponsor-type-tag">BEAUTY PRODUCTS</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">VALENTINO</div>
+            <div class="sponsor-type-tag">FASHION PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">GLAMOUR ACADEMY</div>
+            <div class="sponsor-type-tag">EDUCATION PARTNER</div>
+          </div>
+
+          <!-- Duplicate Set for Seamless Continuous Loop -->
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">LAIRIO MEDIA</div>
+            <div class="sponsor-type-tag">DIGITAL PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">HIFI HOLIDAY</div>
+            <div class="sponsor-type-tag">TRAVEL PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">O'REAL</div>
+            <div class="sponsor-type-tag">SKINCARE PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">LIMON</div>
+            <div class="sponsor-type-tag">BEAUTY PRODUCTS</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">VALENTINO</div>
+            <div class="sponsor-type-tag">FASHION PARTNER</div>
+          </div>
+          <div class="sponsor-item">
+            <div class="sponsor-brand-name">GLAMOUR ACADEMY</div>
+            <div class="sponsor-type-tag">EDUCATION PARTNER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER SECTION -->
+  <footer class="custom-footer">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        
+        <!-- Col 1: Brand Info -->
+        <div class="col-lg-4 col-md-6">
+          <a class="brand-logo" href="#">
+            <i class="fa-solid fa-crown crown-icon"></i>
+            <div class="brand-text">
+              GLOBAL
+              <span>BEAUTY EVENT</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Empowering women and young professionals through beauty, education, and global opportunities.
+          </p>
+        </div>
+
+        <!-- Col 2: Contact Us -->
+        <div class="col-lg-4 col-md-6">
+          <h4 class="footer-heading">CONTACT US</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fa-regular fa-envelope"></i>
+              <span>info@globalbeautyevents.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+90 501 061 2345</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Ebe Kızı Sok. 34363 Şişli/İstanbul, Türkiye</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Follow Us -->
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-heading">FOLLOW US</h4>
+          <div class="social-icons">
+            <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <p class="copyright-text">© 2026 Global Beauty Event. All Rights Reserved.</p>
+        <div class="legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Assistant Button -->
+  <div class="floating-widget">
+    <i class="fa-solid fa-robot"></i>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const targetDate = new Date("Sep 11, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference > 0) {
+        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+        document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+        document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+        document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
